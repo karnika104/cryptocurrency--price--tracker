@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cryptocurrency Price Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Cryptocurrency Price Tracker</h1>
+    <input type="text" placeholder="Search Coin">
+
+<br><br>
+
+<button>Download CSV</button>
+
+<br><br>
+
+    <table border="1">
+        <tr>
+            <th>Coin</th>
+            <th>Price</th>
+            <th>24h Change</th>
+            <th>Market Cap</th>
+        </tr>
+
+        {% for coin in data %}
+        <tr>
+            <td>{{ coin["Coin"] }}</td>
+            <td>{{ coin["Price"] }}</td>
+            <td>{{ coin["24h Change"] }}</td>
+            <td>{{ coin["Market Cap"] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
